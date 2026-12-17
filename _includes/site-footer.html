@@ -1,0 +1,15 @@
+{%- comment -%}全ページ共通のフッター。メールアドレスは載せず、問い合わせは運営組織のページへ案内する。{%- endcomment -%}
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-about">
+<p class="footer-title">{{ site.title }}</p>
+<p>人工知能学会 第2種研究会</p>
+<p>お問い合わせは<a href="{{ '/organization/' | relative_url }}">運営組織</a>のページをご覧ください。</p>
+</div>
+<ul class="footer-links">
+{%- for l in site.data.links.jsai %}
+<li><a href="{{ l.url }}">{{ l.name }}</a></li>
+{%- endfor %}
+</ul>
+</div>
+</footer>

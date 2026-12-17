@@ -1,0 +1,11 @@
+{%- comment -%}運営組織の表。_data/organization.yml から作る。{%- endcomment -%}
+<table class="member-table">
+<thead>
+<tr><th>役職</th><th>氏名</th><th>所属</th></tr>
+</thead>
+<tbody>
+{%- for m in site.data.organization.members %}
+<tr><td>{{ m.role }}</td><td>{{ m.name }}</td><td>{{ m.affiliation }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>

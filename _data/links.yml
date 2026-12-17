@@ -1,0 +1,10 @@
+# フッターなどに出す外部リンク。
+jsai:
+  - name: 人工知能学会
+    url: https://www.ai-gakkai.or.jp/
+  - name: 人工知能学会 研究会一覧
+    url: https://www.ai-gakkai.or.jp/sig/sig-list/
+  - name: 人工知能学会第二種研究会資料（J-STAGE）
+    url: https://www.jstage.jst.go.jp/browse/jsaisigtwo/-char/ja
+# 発表・参加の案内で使うリンク
+style: https://www.ai-gakkai.or.jp/sig/announce/sig-style/

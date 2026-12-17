@@ -1,0 +1,86 @@
+{%- comment -%}
+研究会の1回分の案内。_meetings/NNN.md の項目から作る。
+見る人の順番：いつ・どこで → 何の回か → 発表したい → 参加したい → プログラム → 資料。
+決まっていない欄は「決まり次第お知らせします」と出す。
+{%- endcomment -%}
+{%- assign m = page -%}
+{%- assign tbd = "決まり次第お知らせします。" -%}
+<div class="meeting">
+<p class="meeting-head">{% include status-badge.html status=m.status %}{% if m.kind and m.kind != "研究会" %} <span class="meeting-kind">{{ m.kind }}</span>{% endif %}</p>
+
+<table class="meeting-summary">
+<tbody>
+<tr><th>日時</th><td>{{ m.date | default: tbd }}</td></tr>
+<tr><th>形式・会場</th><td>{{ m.format }}{% if m.venue %}（{{ m.venue }}）{% endif %}</td></tr>
+{%- if m.theme %}
+<tr><th>テーマ</th><td>{{ m.theme }}</td></tr>
+{%- endif %}
+<tr><th>主催</th><td>人工知能学会 制御AI研究会{% if m.cohost %}（共催：{{ m.cohost }}）{% endif %}</td></tr>
+<tr><th>参加費</th><td>{{ m.registration.fee | default: tbd }}</td></tr>
+</tbody>
+</table>
+
+{%- if m.summary %}
+<p>{{ m.summary }}</p>
+{%- endif %}
+{{ content }}
+
+{%- if m.external_url %}
+<p>この回の詳細・申込は、<a href="{{ m.external_url }}">開催元のページ</a>をご覧ください。</p>
+{%- else %}
+
+<h2 id="call">発表募集</h2>
+{%- if m.call.open == true %}
+<table class="meeting-summary">
+<tbody>
+<tr><th>発表申込の締切</th><td>{{ m.call.deadline_apply | default: tbd }}</td></tr>
+<tr><th>原稿の締切</th><td>{{ m.call.deadline_paper | default: tbd }}</td></tr>
+</tbody>
+</table>
+{%- if m.call.note %}<p>{{ m.call.note }}</p>{% endif %}
+{%- if m.call.url and m.status == "発表募集中" %}
+<p><a class="button" href="{{ m.call.url }}">発表を申し込む</a></p>
+{%- elsif m.call.url %}
+<p>発表の申込は締め切りました。</p>
+{%- else %}
+<p>申込の受付ページは、決まり次第ここに掲載します。</p>
+{%- endif %}
+<p>原稿は人工知能学会の研究会資料の<a href="{{ site.data.links.style }}">スタイルファイル・テンプレート</a>で作成してください。会員・非会員を問わず発表できます。発表の予稿は、開催の後に人工知能学会第二種研究会資料として J-STAGE で公開されます。</p>
+{%- elsif m.call.open == false %}
+<p>{{ m.call.note | default: "この回は一般発表を募集しません。" }}</p>
+{%- else %}
+<p>{{ tbd }}</p>
+{%- endif %}
+
+<h2 id="registration">参加申込</h2>
+{%- if m.registration.url %}
+<p>参加費：{{ m.registration.fee | default: tbd }}{% if m.registration.deadline %}　申込締切：{{ m.registration.deadline }}{% endif %}</p>
+{%- if m.registration.note %}<p>{{ m.registration.note }}</p>{% endif %}
+{%- if m.status == "開催済" or m.status == "中止" %}
+<p>参加の受付は終了しました。</p>
+{%- else %}
+<p><a class="button" href="{{ m.registration.url }}">参加を申し込む</a></p>
+<p class="meeting-note">参加費のお支払いは人工知能学会の Peatix で行います。所属機関の事情で Peatix での支払いができない方は、人工知能学会事務局にご相談ください。</p>
+{%- endif %}
+{%- else %}
+<p>{{ tbd }}{% if m.registration.note %} {{ m.registration.note }}{% endif %}</p>
+{%- endif %}
+{%- endif %}
+
+<h2 id="program">プログラム</h2>
+{%- if m.program %}
+{{ m.program | markdownify }}
+{%- else %}
+<p>{{ tbd }}</p>
+{%- endif %}
+
+{%- if m.jstage %}
+<h2 id="papers">研究会資料</h2>
+<p>発表の予稿は、<a href="{{ m.jstage }}">人工知能学会第二種研究会資料（J-STAGE）</a>で公開しています。</p>
+{%- elsif m.status != "中止" and m.external_url == nil %}
+<h2 id="papers">研究会資料</h2>
+<p>発表の予稿は、開催の後に人工知能学会第二種研究会資料として J-STAGE で公開されます。</p>
+{%- endif %}
+
+<p class="meeting-contact">この回についてのお問い合わせは、<a href="{{ '/organization/' | relative_url }}">運営組織</a>のページをご覧ください。</p>
+</div>

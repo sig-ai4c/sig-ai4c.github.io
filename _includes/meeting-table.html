@@ -1,0 +1,20 @@
+{%- comment -%}
+研究会の回の一覧（新しい順）。使い方：include meeting-table.html（全件）／include meeting-table.html limit=3（新しい3件）
+並び順は各回の start（開催日）による。
+{%- endcomment -%}
+{%- assign rows = site.meetings | sort: "start" | reverse -%}
+{%- if include.limit -%}{%- assign rows = rows | slice: 0, include.limit -%}{%- endif -%}
+{%- if rows.size > 0 -%}
+<table class="meeting-table">
+<thead>
+<tr><th>回</th><th>日時・形式</th><th>状況</th></tr>
+</thead>
+<tbody>
+{%- for m in rows %}
+<tr><td><a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% if m.theme %}<br><small>{{ m.theme }}</small>{% endif %}{% if m.kind and m.kind != "研究会" %}<br><small>{{ m.kind }}</small>{% endif %}</td><td>{{ m.date }}<br><small>{{ m.format }}{% if m.venue %}（{{ m.venue }}）{% endif %}</small></td><td>{% include status-badge.html status=m.status %}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+{%- else -%}
+<p>決まり次第お知らせします。</p>
+{%- endif -%}

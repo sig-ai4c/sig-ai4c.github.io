@@ -1,0 +1,25 @@
+# 運営組織（研究会連絡会）。年度替わり・メンバー変更のときに更新する。
+# 並び：主査 → 主幹事 → 幹事（50音順）。所属は本人が了承した表記（設置申請書の記載）にそろえる。
+year: 2026年度
+members:
+  - role: 主査
+    name: 岡本 有司
+    affiliation: 理化学研究所 生命機能科学研究センター マルチモーダルAI基盤技術研究チーム 研究員
+  - role: 主幹事
+    name: 井上 正樹
+    affiliation: 慶應義塾大学 理工学部 物理情報工学科 准教授
+  - role: 幹事
+    name: 河野 洋平
+    affiliation: 株式会社日立製作所
+  - role: 幹事
+    name: 瀋 迅
+    affiliation: 東京農工大学 准教授
+  - role: 幹事
+    name: 橋本 和宗
+    affiliation: 大阪大学 准教授
+  - role: 幹事
+    name: 星野 健太
+    affiliation: 東京科学大学 特任准教授／株式会社デンソーアイティーラボラトリ シニアリサーチャ
+  - role: 幹事
+    name: 和佐 泰明
+    affiliation: 早稲田大学 准教授

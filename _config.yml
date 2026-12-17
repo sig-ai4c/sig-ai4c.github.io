@@ -1,0 +1,51 @@
+# 制御AI研究会（SIG-AI4C）ホームページ（GitHub Pages + Jekyll）
+title: 制御AI研究会（SIG-AI4C）
+description: >-
+  人工知能学会 第2種研究会「制御AI研究会」のホームページです。
+  制御の課題を人工知能研究の対象とし、制御のためのAI（AI for Control）の学理と技術を議論します。
+lang: ja
+timezone: Asia/Tokyo
+theme: minima   # 見た目はテーマ minima ＋ assets/main.scss の調整
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# メニュー（並び順）
+header_pages:
+  - about.md
+  - meetings.md
+  - organization.md
+
+# 研究会の各回：_meetings/NNN.md が /meetings/NNN/ のページになる
+collections:
+  meetings:
+    output: true
+    permalink: /meetings/:name/
+defaults:
+  # 共有用の画像（SNSやSlackにURLを貼ったときのプレビュー）を全ページに
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/ogp.png
+  - scope:
+      path: ""
+      type: meetings
+    values:
+      layout: meeting
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# お知らせのURL：/news/2026/12/04/established/
+permalink: /news/:year/:month/:day/:title/
+
+minima:
+  date_format: "%Y年%-m月%-d日"
+show_excerpts: false
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock

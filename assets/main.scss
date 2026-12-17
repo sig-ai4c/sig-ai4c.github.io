@@ -1,0 +1,103 @@
+---
+# テーマ minima の見た目を研究会向けに調整する（変数は minima を読み込む前に指定する）。
+---
+
+$base-font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$base-line-height: 1.8;
+$text-color:       #1f2328;
+$background-color: #ffffff;
+$brand-color:      #0E1B33;   // 研究会の色（ロゴの紺）
+$logo-slate:       #56657A;   // ロゴの「4」
+$logo-cyan:        #0096D6;   // ロゴの矢印
+$link-color:       #0072A8;   // リンク（ロゴのシアンを本文で読みやすい濃さにしたもの）
+$grey-color:       #6b7280;
+$content-width:    880px;
+
+@import "minima";
+
+$accent-light: #e6ebf2;
+
+a, a:visited { color: $link-color; }
+a:hover { color: $brand-color; }
+
+.site-header {
+  border-top: 5px solid $brand-color;
+  border-bottom: 1px solid $accent-light;
+}
+.site-title, .site-title:visited {
+  color: $brand-color;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.site-nav .page-link { color: $text-color; }
+.site-nav .page-link:hover { color: $brand-color; }
+
+/* トップのロゴ（横ロゴ。幅120pxより小さくしない、周りに余白をとる：ロゴの使用上の注意より） */
+.hero {
+  margin: 0 0 $spacing-unit;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid $accent-light;
+}
+.hero-logo { display: block; width: 100%; max-width: 520px; height: auto; }
+
+.post-content h2, .home h2 {
+  font-size: 1.35rem;
+  border-left: 4px solid $brand-color;
+  padding-left: 0.6em;
+  margin-top: 1.8em;
+}
+.post-title { font-size: 1.9rem; color: $brand-color; }
+
+table {
+  th { background-color: $accent-light; color: $text-color; }
+  td, th { padding: 8px 12px; }
+  tr:nth-child(even) { background-color: #f7f9fb; }
+}
+
+.post-list > li { border-bottom: 1px solid $accent-light; padding-bottom: 0.6em; }
+.site-footer { border-top: 3px solid $brand-color; background: #f7f9fb; }
+
+.event-table td:not(:last-child), .event-table th, .member-table td:nth-child(-n+2), .member-table th {
+  white-space: nowrap;
+}
+@include media-query($on-palm) {
+  .event-table td, .event-table th { white-space: normal; }
+}
+
+.site-footer { padding: $spacing-unit 0; }
+.footer-inner {
+  max-width: calc(#{$content-width} - (#{$spacing-unit} * 2));
+  margin: 0 auto; padding: 0 $spacing-unit;
+  display: flex; flex-wrap: wrap; gap: 12px 48px; justify-content: space-between;
+  font-size: $small-font-size; color: $grey-color;
+  p { margin: 0 0 4px; }
+  .footer-title { color: $text-color; font-weight: 700; font-size: $base-font-size; }
+}
+.footer-links { list-style: none; margin: 0; padding: 0; li { margin-bottom: 4px; } }
+
+/* ---- 研究会の回・次の研究会・状況の表示（3案共通の部品） ---- */
+.status { display: inline-block; font-size: .8em; font-weight: 700; line-height: 1.6; padding: 0 .6em; border-radius: 999px; border: 1px solid currentColor; vertical-align: .1em; white-space: nowrap; }
+.status-open { color: #0f7b3e; background: #e8f6ee; }
+.status-prep { color: #5b6470; background: #f1f3f5; }
+.status-done { color: #3a4654; background: #e9edf2; }
+.status-cancel { color: #a12a2a; background: #fbecec; }
+.meeting-kind { font-size: .85em; color: #6b7280; }
+.meeting-summary th { white-space: nowrap; width: 8em; }
+.meeting-table th, .meeting-table td:last-child { white-space: nowrap; }
+a.button { display: inline-block; padding: .5em 1.1em; margin: .2em .4em .2em 0; border-radius: 6px; background: $brand-color; color: #fff !important; text-decoration: none; font-weight: 700; }
+a.button:hover { opacity: .88; }
+.next-meeting { border: 1px solid #dbe3ec; border-left: 5px solid $logo-cyan; border-radius: 6px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+.next-meeting p { margin: .2rem 0; }
+.next-label { font-size: .9em; color: #6b7280; font-weight: 700; }
+.next-title { font-size: 1.3em; font-weight: 700; }
+.next-meta { color: #6b7280; }
+.next-actions { margin-top: .6rem !important; }
+.meeting-contact { margin-top: 2rem; font-size: .9em; color: #6b7280; }
+
+/* サイト名の左のマーク */
+.site-title { display: inline-flex; align-items: center; gap: 10px; }
+.site-mark { width: 32px; height: 32px; flex: none; }
+@include media-query($on-palm) {
+  .site-title { font-size: 18px; gap: 8px; }
+  .site-mark { width: 26px; height: 26px; }
+}

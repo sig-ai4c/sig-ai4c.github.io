@@ -1,0 +1,9 @@
+{%- assign s = include.status | default: "準備中" -%}
+{%- case s -%}
+{%- when "発表募集中" -%}{%- assign c = "open" -%}
+{%- when "参加受付中" -%}{%- assign c = "open" -%}
+{%- when "開催済" -%}{%- assign c = "done" -%}
+{%- when "中止" -%}{%- assign c = "cancel" -%}
+{%- else -%}{%- assign c = "prep" -%}
+{%- endcase -%}
+<span class="status status-{{ c }}">{{ s }}</span>
