@@ -57,11 +57,8 @@ table {
 .post-list > li { border-bottom: 1px solid $accent-light; padding-bottom: 0.6em; }
 .site-footer { border-top: 3px solid $brand-color; background: #f7f9fb; }
 
-.event-table td:not(:last-child), .event-table th, .member-table td:nth-child(-n+2), .member-table th {
+.member-table td:nth-child(-n+2), .member-table th {
   white-space: nowrap;
-}
-@include media-query($on-palm) {
-  .event-table td, .event-table th { white-space: normal; }
 }
 
 .site-footer { padding: $spacing-unit 0; }
@@ -75,7 +72,7 @@ table {
 }
 .footer-links { list-style: none; margin: 0; padding: 0; li { margin-bottom: 4px; } }
 
-/* ---- 研究会の回・次の研究会・状況の表示（3案共通の部品） ---- */
+/* ---- 研究会の回のページ・開催一覧・状況の表示 ---- */
 .status { display: inline-block; font-size: .8em; font-weight: 700; line-height: 1.6; padding: 0 .6em; border-radius: 999px; border: 1px solid currentColor; vertical-align: .1em; white-space: nowrap; }
 .status-open { color: #0f7b3e; background: #e8f6ee; }
 .status-prep { color: #5b6470; background: #f1f3f5; }
@@ -86,15 +83,9 @@ table {
 .meeting-table th, .meeting-table td:last-child { white-space: nowrap; }
 a.button { display: inline-block; padding: .5em 1.1em; margin: .2em .4em .2em 0; border-radius: 6px; background: $brand-color; color: #fff !important; text-decoration: none; font-weight: 700; }
 a.button:hover { opacity: .88; }
-.next-meeting { border: 1px solid #dbe3ec; border-left: 5px solid $logo-cyan; border-radius: 6px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
-.next-meeting p { margin: .2rem 0; }
-.next-label { font-size: .9em; color: #6b7280; font-weight: 700; }
-.next-title { font-size: 1.3em; font-weight: 700; }
-.next-meta { color: #6b7280; }
-.next-actions { margin-top: .6rem !important; }
 .meeting-contact { margin-top: 2rem; font-size: .9em; color: #6b7280; }
 
-/* サイト名の左のマーク */
+/* サイト名の左のロゴのアイコン */
 .site-title { display: inline-flex; align-items: center; gap: 10px; }
 .site-mark { width: 32px; height: 32px; flex: none; }
 @include media-query($on-palm) {
