@@ -10,7 +10,7 @@
 
 <table class="meeting-summary">
 <tbody>
-<tr><th>日時</th><td>{{ m.date | default: tbd }}</td></tr>
+<tr><th>日時</th><td>{{ m.schedule | default: tbd }}</td></tr>
 <tr><th>形式・会場</th><td>{{ m.format }}{% if m.venue %}（{{ m.venue }}）{% endif %}</td></tr>
 {%- if m.theme %}
 <tr><th>テーマ</th><td>{{ m.theme }}</td></tr>

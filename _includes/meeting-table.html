@@ -11,7 +11,7 @@
 </thead>
 <tbody>
 {%- for m in rows %}
-<tr><td><a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% if m.theme %}<br><small>{{ m.theme }}</small>{% endif %}{% if m.kind and m.kind != "研究会" %}<br><small>{{ m.kind }}</small>{% endif %}</td><td>{{ m.date }}<br><small>{{ m.format }}{% if m.venue %}（{{ m.venue }}）{% endif %}</small></td><td>{% include status-badge.html status=m.status %}</td></tr>
+<tr><td><a href="{{ m.url | relative_url }}">{{ m.title }}</a>{% if m.theme %}<br><small>{{ m.theme }}</small>{% endif %}{% if m.kind and m.kind != "研究会" %}<br><small>{{ m.kind }}</small>{% endif %}</td><td>{{ m.schedule }}<br><small>{{ m.format }}{% if m.venue %}（{{ m.venue }}）{% endif %}</small></td><td>{% include status-badge.html status=m.status %}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
